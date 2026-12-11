@@ -1,0 +1,69 @@
+# CLAUDE.md – web Správným směrem
+
+Statický web iniciativy **Správným směrem** (CZECHDESIGN, orientační systémy v českých
+nemocnicích). Vznikl jako věrná HTML kopie webu <https://spravnymsmerem.czechdesign.cz/>
+z CMS Solidpixels. Publikuje se přes **GitHub Pages ze složky `docs/` ve větvi `main`**.
+Obsah se spravuje úpravami HTML v tomto repu, typicky na pokyn správce webu přes Clauda.
+
+## Struktura
+
+- `docs/` – vše, co se publikuje (každá stránka je `<cesta>/index.html`)
+  - `index.html` – úvodní stránka; `galerie/`, `formular/`, `vystava/`, `v8/`,
+    `videozaznamy-testovani-ve-vr/`
+  - `blog/<slug>/index.html` – články a mediální výstupy (21 ks)
+  - `files/` – obrázky, video, PDF; responzivní varianty v `files/responsive/<šířka>/0/<soubor>`
+    (šířky 360, 720, 980, 1280, 1920, 2600)
+  - `assets/cs/` – CSS a JS šablony vygenerované Solidpixels (neupravovat ručně, pokud to není nutné)
+  - `vendor/` – lokální kopie závislostí: `solidpixels/` (ikonový font, masky, skripty),
+    `lottie/` (animace .json), `unpkg/` (přehrávač dotlottie), `fonts/` (Manrope)
+  - `sitemap.xml`, `robots.txt`, `.nojekyll`
+- `tools/mirror.py` – stáhne web znovu ze Solidpixels a **přepíše `docs/`** (viz pravidla níže)
+- `tools/sitemap.xml` – uložená sitemapa originálu (živý web ji nevrací)
+- `tools/qa/` – Playwright testy: srovnání originálu a kopie, interaktivní prvky
+- `HANDOFF.md` – předávací dokument (stav, otevřené body, nastavení)
+
+## Pravidla pro úpravy
+
+1. **Všechny odkazy jsou relativní** (`../../files/x.jpg`, `../galerie/`). Nikdy nepoužívej
+   absolutní cesty od kořene (`/files/...`) ani plnou doménu – web musí fungovat
+   v podsložce `https://<účet>.github.io/<repo>/` i na vlastní doméně.
+2. Odkazy na stránky končí lomítkem (`../vystava/`), ne `index.html`.
+3. HTML je minifikované na málo řádcích – upravuj přesnou náhradou textu
+   (Edit / Python `str.replace`), ne `sed` s regulárními výrazy přes celý soubor.
+4. **Nový obrázek**: ulož originál do `docs/files/<nazev>.jpg`. Pokud ho vkládáš do bloku,
+   který používá `data-srcset` s responzivními variantami, vygeneruj i varianty
+   `docs/files/responsive/<šířka>/0/<nazev>.jpg` (Pillow, zachovat poměr stran),
+   nebo zjednoduš `<img>` na prosté `src` – obojí funguje.
+5. **Nový článek**: zkopíruj složku nejpodobnějšího článku v `docs/blog/`, přejmenuj na
+   nový slug (malá písmena, bez diakritiky, pomlčky), uprav `<title>`, meta description,
+   `og:*` tagy, nadpis, datum a obsah. Přidej kartu na úvodní stránku (sekce „O nás v médiích“,
+   `id="o-nas-v-mediich"`) a záznam do `docs/sitemap.xml`.
+6. Neupravuj soubory v `docs/assets/` a `docs/vendor/`, pokud to úkol přímo nevyžaduje.
+7. **`tools/mirror.py` nespouštěj** bez výslovného pokynu – přepíše všechny ruční úpravy
+   v `docs/`. Má smysl jen dokud běží původní web na Solidpixels.
+8. Po každé úpravě ověř lokálně: `python3 -m http.server -d docs 8000` a zkontroluj
+   stránku v Playwrightu (žádné 404, žádné rozbité obrázky, mobil 390 px i desktop).
+9. Commit zprávy piš česky. Push do `main` = nasazení na web (do ~2 minut).
+
+## Známá omezení (stav při předání)
+
+- **Formulář** (`docs/formular/` a lightbox „Poslat vlastní fotografie“ v patičce všech stránek)
+  odesílá POST na sebe sama – GitHub Pages vrací 405 a uživatel nevidí žádnou hlášku.
+  Je potřeba napojit externí službu (Formspree/Basin/Getform) nebo formulář nahradit.
+  Formulář se odesílá AJAXem skriptem Solidpixels (`forms.ajax: true` v konfiguraci ve stránce).
+- Menu na tabletu (~768–1000 px) se zalamuje po slovech – vada převzatá z originálu.
+- `robots.txt` odkazuje na neexistující `sitemap.xml.gz`; `sitemap.xml` neobsahuje
+  `/videozaznamy-testovani-ve-vr` a URL v ní míří na původní doménu.
+- Ve stránkách zůstal kód Solidpixels: cookie lišta, Google Tag Manager, Sentry a JSON
+  konfigurace CMS (`cms_url`, `cdn_url` …). Funkčně nevadí; odstraňovat jen na pokyn.
+
+## Testy
+
+```bash
+cd tools/qa && npm i playwright   # v cloudu Claude Code je Playwright předinstalovaný
+COPY_URL=https://<účet>.github.io/<repo> node compare.js   # 27 stránek × 4 zařízení
+COPY_URL=https://<účet>.github.io/<repo> node interact.js  # animace, video, slider, menu, lightbox, formulář
+```
+
+Výchozí `COPY_URL` je `https://corrivati.github.io/spravnym-smerem` (původní umístění).
+Srovnání s originálem funguje, jen dokud běží `spravnymsmerem.czechdesign.cz` na Solidpixels.

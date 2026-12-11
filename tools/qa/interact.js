@@ -1,5 +1,8 @@
 const { chromium, devices } = require('playwright');
-const SITES = { orig: 'https://spravnymsmerem.czechdesign.cz', copy: 'https://corrivati.github.io/spravnym-smerem' };
+const SITES = {
+  orig: (process.env.ORIG_URL || 'https://spravnymsmerem.czechdesign.cz').replace(/\/$/, ''),
+  copy: (process.env.COPY_URL || 'https://corrivati.github.io/spravnym-smerem').replace(/\/$/, ''),
+};
 const u = (s, p) => s === 'orig' ? SITES.orig + (p === '/' ? '/' : p.replace(/\/$/, '')) : SITES.copy + p;
 (async () => {
   const b = await chromium.launch();

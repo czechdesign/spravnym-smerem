@@ -1,6 +1,8 @@
 const { chromium, devices } = require('playwright');
 const fs = require('fs');
-const ORIG = 'https://spravnymsmerem.czechdesign.cz', COPY = 'https://corrivati.github.io/spravnym-smerem';
+// Adresy lze přepsat proměnnými prostředí: ORIG_URL=... COPY_URL=... node compare.js
+const ORIG = (process.env.ORIG_URL || 'https://spravnymsmerem.czechdesign.cz').replace(/\/$/, '');
+const COPY = (process.env.COPY_URL || 'https://corrivati.github.io/spravnym-smerem').replace(/\/$/, '');
 // všechny stránky = všechny index.html ve složce docs/
 const path = require('path');
 const DOCS = path.join(__dirname, '..', '..', 'docs');
@@ -23,7 +25,7 @@ async function run(browser, dev, site, path) {
   const ctx = await browser.newContext({ ...DEV[dev], deviceScaleFactor: 1 });
   const pg = await ctx.newPage();
   const res = { failed: [], jserr: [], external: new Set() };
-  const host = site === 'orig' ? 'spravnymsmerem.czechdesign.cz' : 'corrivati.github.io';
+  const host = new URL(site === 'orig' ? ORIG : COPY).hostname;
   pg.on('response', r => { if (r.status() >= 400) res.failed.push(r.status() + ' ' + r.url()); });
   pg.on('requestfailed', r => { if (!/googletagmanager|google-analytics|youtube|ytimg|doubleclick|ggpht/.test(r.url())) res.failed.push('ERR ' + r.failure()?.errorText + ' ' + r.url()); });
   pg.on('request', r => { const h = new URL(r.url()).hostname; if (h && h !== host) res.external.add(h); });

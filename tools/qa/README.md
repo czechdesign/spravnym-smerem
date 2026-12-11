@@ -7,10 +7,15 @@ cd tools/qa
 node compare.js            # všechny stránky × mobile/tablet/laptop/desktop
 node compare.js mobile     # jen vybraná zařízení (čárkou oddělená)
 node interact.js           # Lottie animace, video, slider, kotvy, lightbox, mobilní menu, formulář
+
+# jiná adresa kopie (např. po přesunu repa) nebo originálu:
+COPY_URL=https://<účet>.github.io/<repo> node compare.js
+ORIG_URL=https://spravnymsmerem.czechdesign.cz COPY_URL=... node interact.js
 ```
 
 `compare.js` pro každou stránku z `docs/` a každé zařízení porovná originál
-(spravnymsmerem.czechdesign.cz) a kopii (corrivati.github.io/spravnym-smerem):
+(`ORIG_URL`, výchozí spravnymsmerem.czechdesign.cz) a kopii (`COPY_URL`, výchozí
+corrivati.github.io/spravnym-smerem):
 výšku stránky, počet a načtení obrázků, chybové požadavky (4xx/5xx), JS chyby,
 externí hosty, fonty, texty a odkazy. Uloží celostránkové screenshoty
 (`shots/<zařízení>_<orig|copy>_<stránka>.png`) a `results.json` pro porovnání po pixelech.

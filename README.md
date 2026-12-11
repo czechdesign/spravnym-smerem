@@ -4,14 +4,17 @@ Statická HTML kopie webu <https://spravnymsmerem.czechdesign.cz/> (projekt CZEC
 o orientačních systémech v nemocnicích), převedená z CMS Solidpixels do čistého HTML,
 které se spravuje v tomto repozitáři (např. přes Clauda) a publikuje přes GitHub Pages.
 
-**Živý web:** <https://corrivati.github.io/spravnym-smerem/>
+**Živý web:** <https://corrivati.github.io/spravnym-smerem/> *(původní umístění – po předání aktualizovat)*
+
+> **Předání do jiného repa:** postup, nastavení a otevřené body jsou v [`HANDOFF.md`](HANDOFF.md).
+> Stálé instrukce pro Clauda jsou v [`CLAUDE.md`](CLAUDE.md).
 
 ## Struktura
 
 ```
 docs/                     ← vše, co se publikuje
   index.html              ← úvodní stránka
-  galerie/ formular/ v8/ vystava/
+  galerie/ formular/ v8/ vystava/ videozaznamy-testovani-ve-vr/
   blog/<slug>/index.html  ← články a mediální výstupy
   files/                  ← obrázky, videa, PDF (včetně responzivních variant files/responsive/<šířka>/0/…)
   assets/                 ← CSS a JS šablony (původně generované CMS)
@@ -21,11 +24,14 @@ docs/                     ← vše, co se publikuje
     unpkg/                ← přehrávač dotlottie-player
     fonts/                ← písmo Manrope (Google Fonts)
   sitemap.xml, robots.txt
-tools/mirror.py           ← skript, kterým kopie vznikla (lze spustit znovu)
+tools/mirror.py           ← skript, kterým kopie vznikla (přepíše docs/!)
+tools/qa/                 ← srovnávací testy originálu a kopie (Playwright)
+CLAUDE.md                 ← instrukce pro Clauda
+HANDOFF.md                ← předávací dokument
 ```
 
 Všechny odkazy jsou **relativní**, takže web funguje na GitHub Pages
-(`https://<účet>.github.io/spravnym-smerem/`) i na vlastní doméně.
+(`https://<účet>.github.io/<repo>/`) i na vlastní doméně.
 Čisté URL (`/blog/nazev-clanku`) zůstávají zachované – každá stránka je `…/index.html`.
 
 ## Jak upravovat obsah
@@ -49,13 +55,13 @@ Web se publikuje přímo ze složky `docs/` ve větvi `main`
 Každý push do `main` se během ~1 minuty projeví na webu.
 
 Vlastní doména: **Settings → Pages → Custom domain** (vytvoří soubor `docs/CNAME`)
-a u DNS nastav CNAME na `corrivati.github.io`.
+a u DNS nastav CNAME na `<účet>.github.io` (podrobně v `HANDOFF.md`, kap. 4).
 
 ## Co na statickém webu nefunguje
 
-- **Formulář** (`/formular`) – původně ho zpracovával server Solidpixels. Na statickém
-  webu je potřeba ho napojit na externí službu (např. Formspree, Basin, Google Forms)
-  – stačí změnit atribut `action` u `<form>`.
+- **Formulář** (`/formular` a lightbox v patičce) – původně ho zpracovával server Solidpixels.
+  Na GitHub Pages odeslání vrátí 405 bez hlášky. Je potřeba napojit externí službu
+  (Formspree, Basin, Getform) nebo ho nahradit – viz `HANDOFF.md`, kap. 7.
 - Měření (Google Tag Manager) zůstává ve stránkách tak, jak bylo na původním webu.
 
 ## Nové stažení z původního webu
