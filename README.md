@@ -19,7 +19,7 @@ docs/                     ← vše, co se publikuje
   files/                  ← obrázky, videa, PDF (včetně responzivních variant files/responsive/<šířka>/0/…)
   assets/                 ← CSS a JS šablony (původně generované CMS)
   vendor/                 ← lokální kopie externích závislostí
-    solidpixels/          ← ikonový font, masky a skripty z CDN Solidpixels
+    template/             ← ikonový font, masky a skripty šablony (původně z CDN CMS)
     lottie/               ← Lottie animace (.json)
     unpkg/                ← přehrávač dotlottie-player
     fonts/                ← písmo Manrope (Google Fonts)

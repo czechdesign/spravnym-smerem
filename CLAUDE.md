@@ -14,7 +14,7 @@ Obsah se spravuje úpravami HTML v tomto repu, typicky na pokyn správce webu p�
   - `files/` – obrázky, video, PDF; responzivní varianty v `files/responsive/<šířka>/0/<soubor>`
     (šířky 360, 720, 980, 1280, 1920, 2600)
   - `assets/cs/` – CSS a JS šablony vygenerované Solidpixels (neupravovat ručně, pokud to není nutné)
-  - `vendor/` – lokální kopie závislostí: `solidpixels/` (ikonový font, masky, skripty),
+  - `vendor/` – lokální kopie závislostí: `template/` (ikonový font, masky, skripty šablony),
     `lottie/` (animace .json), `unpkg/` (přehrávač dotlottie), `fonts/` (Manrope)
   - `sitemap.xml`, `robots.txt`, `.nojekyll`
 - `tools/mirror.py` – stáhne web znovu ze Solidpixels a **přepíše `docs/`** (viz pravidla níže)
@@ -54,8 +54,13 @@ Obsah se spravuje úpravami HTML v tomto repu, typicky na pokyn správce webu p�
 - Menu na tabletu (~768–1000 px) se zalamuje po slovech – vada převzatá z originálu.
 - `robots.txt` odkazuje na neexistující `sitemap.xml.gz`; `sitemap.xml` neobsahuje
   `/videozaznamy-testovani-ve-vr` a URL v ní míří na původní doménu.
-- Ve stránkách zůstal kód Solidpixels: cookie lišta, Google Tag Manager, Sentry a JSON
-  konfigurace CMS (`cms_url`, `cdn_url` …). Funkčně nevadí; odstraňovat jen na pokyn.
+- Zmínky o Solidpixels jsou z webu odstraněné (11. 12. 2026): patička, logo v řadě partnerů,
+  favicona „s.“, meta author, Sentry, stránka `/cms`, brand v `CMS_CONFIG`; složka
+  `vendor/solidpixels/` je přejmenovaná na `vendor/template/` a JS jmenný prostor
+  `window.Solidpixels` na `window.SiteKit`. Nová stránka nebo `tools/mirror.py` je vrátí –
+  při kopírování vycházej z existujících stránek v `docs/`.
+- Zůstává: cookie lišta a Google Tag Manager (rozhodnutí o měření), zbytek JSON konfigurace
+  CMS (`cms_url`, `cdn_url` …) – funkčně nevadí.
 
 ## Testy
 

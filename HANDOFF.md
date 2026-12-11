@@ -135,7 +135,7 @@ Neměň obsah webu a nespouštěj tools/mirror.py, dokud ti neřeknu.
 | 1 | **Formulář nefunguje** (stránka `/formular/` i lightbox „Poslat vlastní fotografie“ v patičce). Odeslání vrátí 405 a uživatel nevidí žádnou hlášku – data se ztratí. | Napojit Formspree/Basin/Getform (formulář se zachová, příspěvky chodí e-mailem; nahrávání souborů bývá v placeném tarifu), nebo nahradit Google Forms, nebo dočasně zobrazit hlášku s e-mailem. Rozhodne vlastník. |
 | 2 | Menu na tabletu (~768–1000 px) se zalamuje po slovech („Jak / z / toho / ven“). Vada převzatá z originálu. | Drobná úprava CSS (`white-space: nowrap` u položek menu). |
 | 3 | `robots.txt` odkazuje na neexistující `sitemap.xml.gz`; `sitemap.xml` neobsahuje `/videozaznamy-testovani-ve-vr` a URL míří na původní doménu. | Opravit po rozhodnutí o finální doméně. |
-| 4 | Ve stránkách zůstal kód Solidpixels: cookie lišta, GTM, Sentry, konfigurace CMS a patička „Vytvořeno za podpory solidpixels“. | Rozhodnout, co ponechat (měření, cookie lišta kvůli GDPR) a co odstranit. |
+| 4 | ✅ *Zmínky o Solidpixels odstraněny 11. 12. 2026 (patička, logo, favicona, Sentry, `/cms`); zbývá rozhodnout o GTM a cookie liště.* Ve stránkách zůstal kód Solidpixels: cookie lišta, GTM, Sentry, konfigurace CMS a patička „Vytvořeno za podpory solidpixels“. | Rozhodnout, co ponechat (měření, cookie lišta kvůli GDPR) a co odstranit. |
 | 5 | Původní web na Solidpixels stále běží – dvě kopie stejného obsahu. | Po přepnutí domény (kap. 4) Solidpixels zrušit; do té doby případné změny dělat jen v jednom místě. |
 | 6 | `tools/mirror.py` přepíše ruční úpravy v `docs/`. | Po první ruční úpravě obsahu už nespouštět (nebo jen do jiné složky a porovnat). |
 
