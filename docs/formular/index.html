@@ -41,7 +41,13 @@
     <div id = "main" class = "main" role="main">
       <div class="section height--fullscreen align--middle color--default section-width-narrow" style="--section-margin-lg-top:0px;--section-margin-lg-bottom:0px;--section-margin-md-top:0px;--section-margin-md-bottom:0px;--section-margin-sm-top:0px;--section-margin-sm-bottom:0px;--content-margin-lg-top:0px;--content-margin-lg-bottom:0px;--content-margin-md-top:0px;--content-margin-md-bottom:0px;--content-margin-sm-top:0px;--content-margin-sm-bottom:0px"><div class="section-body"><div class="row-main"><div class="col col-1-12 grid-12-12"><div class="block block-inline" data-lb="region" data-lb-id="sections.0.rows.0.columns.0.regions.0"><h2>Pošlete nám svoje fotografie</h2></div></div></div>
 <div class="row-main"><div class="col col-1-12 grid-12-12">
-  <form method="post" action="#form_1" class="block block-form block-form--default" id="form_1" enctype="multipart/form-data" autocomplete="off">
+  <form method="post" action="https://formsubmit.co/jarmila.rehorkova@czechdesign.cz" class="block block-form block-form--default no-ajax" id="form_1" enctype="multipart/form-data" autocomplete="off">
+  <input type="hidden" name="_subject" value="Správným směrem – nové fotografie z formuláře">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_next" value="">
+  <input type="text" name="_honey" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+  <input type="hidden" name="Odběr novinek" value="Ne" data-newsletter-value>
 
     <div  class = "row">
         <div   class = "col col-1-12 grid-12-12">
@@ -51,7 +57,7 @@
 
     
 
-      <input type="text" value="" name="form_1[nemocnice]" class="field-control field-control--input" required id="field-nemocnice">
+      <input type="text" value="" name="Nemocnice" class="field-control field-control--input" required id="field-nemocnice">
 
 
 
@@ -69,7 +75,7 @@
 
     
 
-      <input type="email" value="" name="form_1[e-mail]" class="field-control field-control--input" required id="field-e-mail">
+      <input type="email" value="" name="email" class="field-control field-control--input" required id="field-e-mail">
 
 
 
@@ -88,7 +94,7 @@
         <div   class = "col col-1-12 grid-12-12">
             <div class = "field field--file" id = "field-wrapper-fotografie">
   <div class = "field-wrapper field-wrapper--file">
-        <div class = "field-label field-label--group field-label--file">Fotografie (maximální velikost 5 MB)<span class = "field__required">*</span></div>
+        <div class = "field-label field-label--group field-label--file">Fotografie (1 soubor, maximální velikost 5 MB)</div>
 
     
 
@@ -97,7 +103,7 @@
           <span class = "field--file__label field--file__label--icon"><span class = "icon icon-upload"></span></span>
           <span class = "field--file__label field--file__label--text">Vyberte soubor</span>
         </label>
-        <input type="file" value="" name="form_1[fotografie][]" class="field-control field-control--file" multiple accept=".jpg,.jpeg,.png,.gif,.ico,.pdf,.txt,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.rar,.7z,.mp3,.mp4,.svg,.woff,.woff2,.ttf,.eot" data-files-types="jpg|jpeg|png|gif|ico|pdf|txt|doc|docx|xls|xlsx|ppt|pptx|zip|rar|7z|mp3|mp4|svg|woff|woff2|ttf|eot" maxfilesize="10" required id="field-fotografie">
+        <input type="file" name="Fotografie" class="field-control field-control--file" accept="image/*" id="field-fotografie">
 
       </div>
 
@@ -120,7 +126,7 @@
 
     
 
-      <input type="checkbox" value="1" name="form_1[newsletter]" class="field-control field-control--checkbox" id="field-newsletter">
+      <input type="checkbox" value="Ano" class="field-control field-control--checkbox" id="field-newsletter">
 
 
       <label class = "field-label field-label--checkbox" for = "field-newsletter" id = "label-newsletter"><div class = "field-control__styled-wrapper">&ZeroWidthSpace;<div class = "field-control__styled"></div></div>Chci dostávat na e-mail aktuální informace o projektu (posíláme jen když máme nové informace)</label>
@@ -144,7 +150,7 @@
 
     
 
-      <button name="form_1[field_form_1_7_0_0]" value="submit" class="btn btn-default" type="submit" id="field-field_form_1_7_0_0"><span class="btn__icon" aria-hidden="true"></span><span class="btn__label">Odeslat</span></button>
+      <button class="btn btn-default" type="submit" id="field-field_form_1_7_0_0"><span class="btn__icon" aria-hidden="true"></span><span class="btn__label">Odeslat</span></button>
 
 
 
@@ -154,22 +160,6 @@
 
         </div>
     </div>
-
-  <div class = "field field--antispam" id = "field-wrapper-form_1_ants">
-  <div class = "field-wrapper field-wrapper--antispam">
-
-    
-
-      <input data-type="default" data-captcha data-value="991,562" type="hidden" name="form_1[form_1_ants]" value="991,562" class="field-control field-control--antispam" id="field-form_1_ants">
-
-
-
-  </div>
-
-</div>
-
-
-  <input type = "hidden" name = "form-action" value = "form_1">
   </form>
 
 </div></div></div></div>
@@ -227,5 +217,7 @@
 <script type="text/javascript" src="../assets/cs/js/cached.1792507156.1933410349.app.js"></script>
 <script type="text/javascript" src="../assets/cs/js/cached.app.init.js"></script>
 
+<style>.form-result{padding:24px 0;font-size:1.1em}.form-result p{margin:0 0 .6em}</style>
+<script src="../js/formular.js"></script>
 </body>
 </html>

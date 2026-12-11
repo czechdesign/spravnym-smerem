@@ -59,9 +59,8 @@ a u DNS nastav CNAME na `<účet>.github.io` (podrobně v `HANDOFF.md`, kap. 4).
 
 ## Co na statickém webu nefunguje
 
-- **Formulář** (`/formular` a lightbox v patičce) – původně ho zpracovával server Solidpixels.
-  Na GitHub Pages odeslání vrátí 405 bez hlášky. Je potřeba napojit externí službu
-  (Formspree, Basin, Getform) nebo ho nahradit – viz `HANDOFF.md`, kap. 7.
+- **Formulář** (`/formular` a lightbox na úvodní stránce) se odesílá přes službu FormSubmit
+  e-mailem (s fotografií v příloze) – podrobnosti v `CLAUDE.md`, sekce Známá omezení.
 - Měření (Google Tag Manager) zůstává ve stránkách tak, jak bylo na původním webu.
 
 ## Nové stažení z původního webu

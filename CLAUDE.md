@@ -53,10 +53,15 @@ Obsah se spravuje úpravami HTML v tomto repu, typicky na pokyn správce webu p�
 
 ## Známá omezení (stav při předání)
 
-- **Formulář** (`docs/formular/` a lightbox „Poslat vlastní fotografie“ v patičce všech stránek)
-  odesílá POST na sebe sama – GitHub Pages vrací 405 a uživatel nevidí žádnou hlášku.
-  Je potřeba napojit externí službu (Formspree/Basin/Getform) nebo formulář nahradit.
-  Formulář se odesílá AJAXem skriptem Solidpixels (`forms.ajax: true` v konfiguraci ve stránce).
+- **Formulář** (`docs/formular/`, na úvodní stránce se otevírá v lightboxu jako iframe) se
+  odesílá přes **FormSubmit** (formsubmit.co, bez účtu, zdarma) e-mailem na
+  jarmila.rehorkova@czechdesign.cz, fotografie jde jako příloha. Logika je v `docs/js/formular.js`:
+  povinná pole Nemocnice + e-mail, fotografie nepovinná (1 obrázek, max. 5 MB), hodnota
+  newsletteru Ano/Ne v poli „Odběr novinek“ + událost `formular_odeslan` do `dataLayer`,
+  návrat na `formular/?odeslano=1` s poděkováním. Formulář má třídu `no-ajax`, aby ho
+  nezpracovával skript šablony. Změna příjemce = změna `action` formuláře; nový příjemce
+  musí potvrdit aktivační e-mail od FormSubmit (přijde po prvním odeslání). FormSubmit drží
+  odeslané údaje 30 dní, limit souborů 10 MB na odeslání.
 - Menu na tabletu (~768–1000 px) se zalamuje po slovech – vada převzatá z originálu.
 - `robots.txt` odkazuje na neexistující `sitemap.xml.gz`; `sitemap.xml` neobsahuje
   `/videozaznamy-testovani-ve-vr` a URL v ní míří na původní doménu.
