@@ -44,6 +44,12 @@ Obsah se spravuje úpravami HTML v tomto repu, typicky na pokyn správce webu p�
 8. Po každé úpravě ověř lokálně: `python3 -m http.server -d docs 8000` a zkontroluj
    stránku v Playwrightu (žádné 404, žádné rozbité obrázky, mobil 390 px i desktop).
 9. Commit zprávy piš česky. Push do `main` = nasazení na web (do ~2 minut).
+10. **Každou změnu rovnou merguj do `main` a pushni** (pokyn správkyně webu z 11. 12. 2026,
+    platí trvale jako výslovné svolení k pushi do `main`). Postup: commit v pracovní větvi
+    session → ověření podle bodu 8 → `git checkout main && git merge --ff-only <větev>`
+    (případně `--no-edit`, pokud fast-forward nejde) → `git push origin main` → pushnout
+    i pracovní větev. Na sloučení se neptej; neměrguj jen tehdy, když testy z bodu 8 selžou
+    nebo když správkyně u konkrétní změny řekne, ať počkáš.
 
 ## Známá omezení (stav při předání)
 
