@@ -15,7 +15,7 @@ ORIG_URL=https://spravnymsmerem.czechdesign.cz COPY_URL=... node interact.js
 
 `compare.js` pro každou stránku z `docs/` a každé zařízení porovná originál
 (`ORIG_URL`, výchozí spravnymsmerem.czechdesign.cz) a kopii (`COPY_URL`, výchozí
-corrivati.github.io/spravnym-smerem):
+czechdesign.github.io/spravnym-smerem):
 výšku stránky, počet a načtení obrázků, chybové požadavky (4xx/5xx), JS chyby,
 externí hosty, fonty, texty a odkazy. Uloží celostránkové screenshoty
 (`shots/<zařízení>_<orig|copy>_<stránka>.png`) a `results.json` pro porovnání po pixelech.

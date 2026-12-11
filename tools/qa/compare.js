@@ -2,7 +2,7 @@ const { chromium, devices } = require('playwright');
 const fs = require('fs');
 // Adresy lze přepsat proměnnými prostředí: ORIG_URL=... COPY_URL=... node compare.js
 const ORIG = (process.env.ORIG_URL || 'https://spravnymsmerem.czechdesign.cz').replace(/\/$/, '');
-const COPY = (process.env.COPY_URL || 'https://corrivati.github.io/spravnym-smerem').replace(/\/$/, '');
+const COPY = (process.env.COPY_URL || 'https://czechdesign.github.io/spravnym-smerem').replace(/\/$/, '');
 // všechny stránky = všechny index.html ve složce docs/
 const path = require('path');
 const DOCS = path.join(__dirname, '..', '..', 'docs');

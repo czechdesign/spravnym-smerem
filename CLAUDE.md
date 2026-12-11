@@ -65,5 +65,5 @@ COPY_URL=https://<účet>.github.io/<repo> node compare.js   # 27 stránek × 4 
 COPY_URL=https://<účet>.github.io/<repo> node interact.js  # animace, video, slider, menu, lightbox, formulář
 ```
 
-Výchozí `COPY_URL` je `https://corrivati.github.io/spravnym-smerem` (původní umístění).
+Výchozí `COPY_URL` je `https://czechdesign.github.io/spravnym-smerem`.
 Srovnání s originálem funguje, jen dokud běží `spravnymsmerem.czechdesign.cz` na Solidpixels.
