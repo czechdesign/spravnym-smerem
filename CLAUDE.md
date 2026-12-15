@@ -15,6 +15,8 @@ Obsah se spravuje úpravami HTML v tomto repu, typicky na pokyn správce webu p�
   - `files/` – obrázky, video, PDF; responzivní varianty v `files/responsive/<šířka>/0/<soubor>`
     (šířky 360, 720, 980, 1280, 1920, 2600)
   - `assets/cs/` – CSS a JS šablony vygenerované Solidpixels (neupravovat ručně, pokud to není nutné)
+  - `css/site.css` – **vlastní CSS úpravy** (načítá se na všech stránkách za CSS šablony);
+    sem patří opravy vzhledu místo úprav v `assets/`. `js/formular.js` – logika formuláře.
   - `vendor/` – lokální kopie závislostí: `template/` (ikonový font, masky, skripty šablony),
     `lottie/` (animace .json), `unpkg/` (přehrávač dotlottie), `fonts/` (Manrope)
   - `sitemap.xml`, `robots.txt`, `.nojekyll`

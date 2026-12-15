@@ -1,0 +1,20 @@
+/* Vlastní úpravy webu Správným směrem (mimo vygenerované assets/). Načítá se za CSS šablony. */
+
+/* Logo na podstránkách: když hlavička přejde do stavu „show-header“ (bílé pozadí,
+   menu se přebarví na modrou), přebarvit i logo. Šabloně to pravidlo chybělo
+   a logo zůstávalo bílé na bílém. */
+.use-header-transparent .show-header .logo__element,
+.use-header-transparent .show-header .logo__element:hover,
+.use-header-transparent .show-header .logo__element:focus,
+.use-header-transparent .show-header .logo__element:active,
+.use-header-transparent .show-header .logo__element:visited {
+  color: var(--logo-color-scrolled, #002fa7);
+}
+
+/* Tlačítko mobilního menu (hamburger) ve stejném stavu – jinak bílé na bílém, menu
+   na mobilu nebylo vidět. Otevřené menu (křížek) zůstává podle šablony. */
+.use-header-transparent .show-header .nav-toggle:not(.open),
+.use-header-transparent .show-header .nav-toggle:not(.open):hover,
+.use-header-transparent .show-header .nav-toggle:not(.open):focus {
+  color: var(--logo-color-scrolled, #002fa7);
+}
