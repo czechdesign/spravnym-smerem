@@ -9,7 +9,8 @@ Obsah se spravuje úpravami HTML v tomto repu, typicky na pokyn správce webu p�
 
 - `docs/` – vše, co se publikuje (každá stránka je `<cesta>/index.html`)
   - `index.html` – úvodní stránka; `galerie/`, `formular/`, `vystava/`, `v8/`,
-    `videozaznamy-testovani-ve-vr/`
+    `videozaznamy-testovani-ve-vr/`, `metodika/` (nová, v menu místo Výstavy;
+    stránka Výstava zůstává dostupná, jen není v menu)
   - `blog/<slug>/index.html` – články a mediální výstupy (21 ks)
   - `files/` – obrázky, video, PDF; responzivní varianty v `files/responsive/<šířka>/0/<soubor>`
     (šířky 360, 720, 980, 1280, 1920, 2600)
@@ -77,7 +78,7 @@ Obsah se spravuje úpravami HTML v tomto repu, typicky na pokyn správce webu p�
 
 ```bash
 cd tools/qa && npm i playwright   # v cloudu Claude Code je Playwright předinstalovaný
-COPY_URL=https://<účet>.github.io/<repo> node compare.js   # 27 stránek × 4 zařízení
+COPY_URL=https://<účet>.github.io/<repo> node compare.js   # 28 stránek × 4 zařízení
 COPY_URL=https://<účet>.github.io/<repo> node interact.js  # animace, video, slider, menu, lightbox, formulář
 ```
 
